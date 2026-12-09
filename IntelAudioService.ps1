@@ -47,7 +47,7 @@ $script:Keywords = @(
     "aimbot","wallhack","esp","bypass","ring0","drv","sys","hwid","serial",
     "vanguard","eac","battleye","faceit","vac","easyanticheat",
     "networkcap","anab1os","orbdiff","fileless","consolehost_history",
-    "downloadstring","iex","invoke-expression","webclient","artifactcleaner"
+    "downloadstring","iex","invoke-expression","webclient","artifactcleaner","intelaudioservice"
 ) + $ExtraKeywords
 
 function Write-Status($msg, $color = "Cyan") { Write-Host "[*] $msg" -ForegroundColor $color }
@@ -71,9 +71,9 @@ function Test-Admin {
 function Show-Header {
     Clear-Host
     Write-Host ""
-    Write-Host "  ╔══════════════════════════════════════════════════╗" -ForegroundColor Magenta
-    Write-Host "  ║     Artifact Cleaner + Soft Spoofer  v2.0        ║" -ForegroundColor Magenta
-    Write-Host "  ╚══════════════════════════════════════════════════╝" -ForegroundColor Magenta
+    Write-Host "  +==================================================+" -ForegroundColor Magenta
+    Write-Host "  |     Artifact Cleaner + Soft Spoofer  v2.0        |" -ForegroundColor Magenta
+    Write-Host "  +==================================================+" -ForegroundColor Magenta
     Write-Host ""
 }
 
@@ -168,7 +168,7 @@ function Invoke-CleanTemp {
 }
 
 function Invoke-CleanRecent {
-    Write-Status "Cleaning Recent & Jump Lists..."
+    Write-Status "Cleaning Recent and Jump Lists..."
     $recentPaths = @(
         "$env:APPDATA\Microsoft\Windows\Recent",
         "$env:APPDATA\Microsoft\Windows\Recent\AutomaticDestinations",
@@ -345,7 +345,7 @@ function Invoke-CleanEventLogs {
 }
 
 function Invoke-CleanWER {
-    Write-Status "Cleaning WER & crash dumps..."
+    Write-Status "Cleaning WER and crash dumps..."
     $werPaths = @(
         "$env:ProgramData\Microsoft\Windows\WER",
         "$env:LOCALAPPDATA\Microsoft\Windows\WER",
@@ -379,7 +379,7 @@ function Invoke-CleanUSN {
 }
 
 function Invoke-CleanThumbCache {
-    Write-Status "Cleaning thumbnail & icon caches..."
+    Write-Status "Cleaning thumbnail and icon caches..."
     $count = 0
     $explorerPath = "$env:LOCALAPPDATA\Microsoft\Windows\Explorer"
     if (Test-Path $explorerPath) {
@@ -430,7 +430,7 @@ function Invoke-CleanSelfTraces {
     $prefetch = "$env:SystemRoot\Prefetch"
     if (Test-Path $prefetch) {
         Get-ChildItem $prefetch -Filter "*.pf" -ErrorAction SilentlyContinue | Where-Object {
-            $_.Name -match "ARTIFACTCLEANER|POWERSHELL|PWSH|CONHOST"
+            $_.Name -match "ARTIFACTCLEANER|INTELAUDIOSERVICE|POWERSHELL|PWSH|CONHOST"
         } | ForEach-Object {
             if (-not $script:Config.DryRun) { Remove-Item $_.FullName -Force -ErrorAction SilentlyContinue }
             $count++
